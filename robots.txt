@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kiyusama666.github.io/smile-homepage/sitemap.xml
