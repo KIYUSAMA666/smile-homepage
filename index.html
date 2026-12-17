@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>株式会社スマイル</title>
+<meta name="claude:search" content="屋根の葺き替え、外壁、水まわり、新築・解体、太陽光などの工事を行う建設・リフォーム会社のホームページ見本。入口をタップすると季節ごとの音楽が流れ、春夏秋冬のボタンで音と舞い散る演出が切り替わる。ビフォーアフターは左右にスライドして比べられる。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#13201e;--teal:#0f4c45;--amber:#e3a623;--ground:#f2f4f3;--paper:#ffffff;--muted:#4a5b58;--line:#c9d4d0;--tint:rgba(214,120,150,.28);
+--disp:'Zen Kaku Gothic New',sans-serif;--body:'Noto Sans JP',sans-serif;--gut:clamp(20px,5vw,48px)}
+body[data-season=summer]{--tint:rgba(40,170,120,.26)}
+body[data-season=autumn]{--tint:rgba(210,100,40,.30)}
+body[data-season=winter]{--tint:rgba(140,180,230,.30)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);line-height:1.8;font-size:16px}
+h1,h2,h3,p,dl,dd{margin:0}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.disp{font-family:var(--disp)}
+section{padding:88px var(--gut)}
+.eyebrow{font-family:var(--disp);font-weight:700;font-size:14px;letter-spacing:.2em;color:var(--teal)}
+.h2{font-family:var(--disp);font-weight:900;font-size:clamp(28px,4vw,38px);line-height:1.4}
+.head{display:flex;flex-direction:column;gap:8px;margin-bottom:40px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 28px;font-weight:700;border:2px solid transparent;cursor:pointer;font:inherit;font-weight:700}
+.btn:focus-visible,.seas button:focus-visible,.snd:focus-visible,.ba input:focus-visible+i{outline:3px solid var(--amber);outline-offset:2px}
+.btn-a{background:var(--amber);color:var(--ink)}
+.btn-o{border-color:#fff;color:#fff;background:transparent}
+.btn:hover{filter:brightness(1.06)}
+
+/* gate */
+#gate{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;background:#0a2d29;clip-path:circle(150% at 50% 50%);transition:clip-path 1.2s cubic-bezier(.7,0,.2,1)}
+#gate::before{content:"";position:absolute;inset:0;background:url(img/building.jpg) center 38%/cover;opacity:.28;filter:blur(2px)}
+#gate.open{clip-path:circle(0% at 50% 50%);pointer-events:none}
+#gate .in{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;padding:24px;max-width:560px}
+#gate .nm{font-family:var(--disp);font-weight:900;font-size:clamp(36px,8vw,60px);letter-spacing:.06em;line-height:1.2}
+#gate .sub{font-size:15px;color:#cfe0dc}
+#gate .bt{display:flex;flex-direction:column;gap:12px;align-items:center;margin-top:8px}
+#gate .skip{background:none;border:0;color:#cfe0dc;text-decoration:underline;font:inherit;font-size:14px;cursor:pointer;min-height:44px;padding:0 12px}
+
+/* header */
+header{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between;padding:12px var(--gut);background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid #d5dedb}
+.logo{font-family:var(--disp);font-weight:900;font-size:22px;letter-spacing:.04em;color:var(--teal)}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:15px;font-weight:500}
+nav a{padding:6px 0}
+nav a:hover{color:var(--teal)}
+.snd{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 12px;border:2px solid var(--teal);background:#fff;color:var(--teal);font:inherit;font-weight:700;font-size:14px;cursor:pointer;border-radius:44px}
+.snd .eq{display:inline-flex;align-items:flex-end;gap:2px;height:16px}
+.snd .eq b{width:3px;background:currentColor;animation:eq 1s infinite ease-in-out;height:100%;transform-origin:bottom}
+.snd .eq b:nth-child(2){animation-delay:.2s}.snd .eq b:nth-child(3){animation-delay:.4s}.snd .eq b:nth-child(4){animation-delay:.6s}
+.snd[aria-pressed=false] .eq b{animation:none;transform:scaleY(.2)}
+.snd[aria-pressed=true]{background:var(--teal);color:#fff}
+@keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+
+/* hero */
+.hero{position:relative;display:flex;flex-wrap:wrap;background:var(--teal);color:#fff;padding:0;overflow:hidden}
+.hero .tx{flex:1 1 440px;min-width:0;padding:80px var(--gut);display:flex;flex-direction:column;justify-content:center;gap:24px;position:relative;z-index:2}
+.hero h1{font-family:var(--disp);font-weight:900;font-size:clamp(34px,5.2vw,56px);line-height:1.3;letter-spacing:.02em}
+.hero h1 .l{display:block;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s}
+.hero h1 .l:nth-child(2){transition-delay:.15s}
+.hero p{font-size:18px;max-width:560px;transition:opacity 1s .35s,transform 1s .35s}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;transition:opacity 1s .5s,transform 1s .5s}
+.intro .hero h1 .l,.intro .hero p,.intro .hero .cta{opacity:0;transform:translateY(36px)}
+.hero .ph{flex:1 1 440px;min-width:0;min-height:520px;position:relative;overflow:hidden}
+.hero .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation:kb 20s ease-in-out infinite alternate}
+.hero .ph .tint{position:absolute;inset:0;background:var(--tint);mix-blend-mode:soft-light;transition:background 1.2s}
+.hero .ph .tint2{position:absolute;inset:0;background:linear-gradient(90deg,var(--teal),rgba(15,76,69,0) 30%)}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12) translate(-1.5%,1%)}}
+
+/* marquee */
+.mq{background:var(--amber);color:var(--ink);overflow:hidden;white-space:nowrap;padding:14px 0;font-family:var(--disp);font-weight:900;font-size:20px;letter-spacing:.14em}
+.mq div{display:inline-block;animation:mq 32s linear infinite}
+.mq span{margin:0 22px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* numbers */
+.num{background:#fff;display:flex;flex-wrap:wrap;gap:40px 64px;align-items:center}
+.stat{flex:1 1 300px;min-width:0;display:flex;align-items:flex-end;gap:12px}
+.stat .n{font-family:var(--disp);font-weight:900;font-size:clamp(72px,10vw,104px);line-height:.9;color:var(--teal);font-variant-numeric:tabular-nums}
+.stat .u{display:flex;flex-direction:column;padding-bottom:6px}
+.stat .u b{font-family:var(--disp);font-weight:900;font-size:24px}
+.stat .u span{font-size:14px;color:var(--muted)}
+.num p{flex:2 1 360px;min-width:0;color:#2c3d3a}
+
+/* cards */
+.grid{display:flex;flex-wrap:wrap;gap:24px}
+.card{flex:1 1 300px;min-width:0;background:#fff;display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 36px -18px rgba(15,76,69,.45)}
+.card .im{overflow:hidden}
+.card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s}
+.card:hover img{transform:scale(1.06)}
+.card .bd{padding:24px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-family:var(--disp);font-weight:900;font-size:22px}
+.card p{font-size:15px;color:var(--muted)}
+
+/* before/after */
+.works{background:#fff}
+.cases{display:flex;flex-wrap:wrap;gap:40px 32px}
+.case{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.ba{--p:50;position:relative;aspect-ratio:4/3;overflow:hidden;background:#ccc;touch-action:pan-y;user-select:none}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.ba .bf{clip-path:inset(0 calc(100% - var(--p)*1%) 0 0)}
+.ba .hd{position:absolute;top:0;bottom:0;left:calc(var(--p)*1%);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.35);pointer-events:none}
+.ba .hd::after{content:"◀ ▶";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:var(--amber);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:2px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize;touch-action:pan-y}
+.ba i{position:absolute;inset:0;pointer-events:none}
+.ba .tg{position:absolute;top:12px;padding:3px 12px;font-size:12px;font-weight:700;letter-spacing:.12em;background:rgba(19,32,30,.8);color:#fff;pointer-events:none}
+.ba .t1{left:12px}.ba .t2{right:12px;background:var(--amber);color:var(--ink)}
+.case h3{font-family:var(--disp);font-weight:900;font-size:20px}
+.case p{font-size:14px;color:var(--muted)}
+.note{font-size:14px;color:var(--muted)}
+
+/* strengths */
+.st{display:flex;flex-wrap:wrap;gap:32px}
+.st div{flex:1 1 300px;min-width:0;border-top:4px solid var(--teal);padding-top:20px;display:flex;flex-direction:column;gap:8px}
+.st .no{font-family:var(--disp);font-weight:900;font-size:40px;color:var(--teal);line-height:1}
+.st h3{font-family:var(--disp);font-weight:900;font-size:22px}
+.st p{font-size:15px;color:var(--muted)}
+
+/* flow */
+.flow{background:var(--teal);color:#fff}
+.flow .eyebrow{color:var(--amber)}
+.steps{display:flex;flex-wrap:wrap;gap:24px}
+.steps div{flex:1 1 170px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.steps .no{font-family:var(--disp);font-weight:900;font-size:28px;color:var(--amber)}
+.steps h3{font-size:18px;font-weight:700}
+.steps p{font-size:14px;color:#cfe0dc}
+
+/* group */
+.tiles{display:flex;flex-wrap:wrap;gap:16px}
+.tile{flex:1 1 220px;min-width:0;background:#fff;padding:24px;display:flex;flex-direction:column;gap:6px;border-top:4px solid var(--teal)}
+.tile .no{font-family:var(--disp);font-weight:900;font-size:14px;color:var(--teal);letter-spacing:.1em}
+.tile h3{font-family:var(--disp);font-weight:900;font-size:20px}
+.tile p{font-size:14px;color:var(--muted)}
+
+
+/* message */
+.msg{background:#fff;display:flex;flex-wrap:wrap;gap:32px 64px;align-items:flex-start}
+.msg .hd{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.msg .hd h2{font-family:var(--disp);font-weight:900;font-size:clamp(28px,4.2vw,42px);line-height:1.5}
+.msg .bd{flex:2 1 420px;min-width:0;display:flex;flex-direction:column;gap:20px;font-size:17px;line-height:2;color:#26383a}
+.msg .sg{display:flex;flex-direction:column;align-items:flex-end;margin-top:8px;font-size:14px;color:var(--muted)}
+.msg .sg b{font-family:var(--disp);font-weight:900;font-size:22px;color:var(--ink);letter-spacing:.08em}
+
+/* company */
+.co{display:flex;flex-wrap:wrap;gap:40px}
+.co .l{flex:1 1 360px;min-width:0}
+.co .l img{width:100%;aspect-ratio:4/3;object-fit:cover;margin-top:16px;display:block}
+.co dl{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;font-size:15px}
+.co dl div{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.co dt{flex:0 0 96px;font-weight:700;color:var(--teal)}
+
+/* contact */
+.ct{background:var(--amber);display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between}
+.ct .t{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.ct h2{font-family:var(--disp);font-weight:900;font-size:clamp(24px,3.4vw,34px);line-height:1.4}
+.ct .r{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.ct .tel{font-family:var(--disp);font-weight:900;font-size:clamp(26px,4vw,34px);line-height:1.2}
+.ct .btn{background:var(--ink);color:#fff}
+
+
+.ct{align-items:flex-start}
+.ct .t{gap:14px}
+.cf{flex:1 1 380px;min-width:0;background:#fff;padding:28px;display:flex;flex-direction:column;gap:16px}
+.cf label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700;color:var(--ink)}
+.cf .rq{display:inline;margin-left:8px;font-size:11px;color:#9b2c1c;font-weight:700}
+.cf input,.cf select,.cf textarea{font:inherit;font-size:16px;font-weight:400;padding:12px;border:1px solid #9fb0ac;background:#fff;color:var(--ink);min-height:48px;width:100%;border-radius:0}
+.cf textarea{min-height:110px;resize:vertical}
+.cf input:focus-visible,.cf select:focus-visible,.cf textarea:focus-visible{outline:3px solid var(--amber);outline-offset:1px}
+.cf .ck{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;font-size:14px}
+.cf .ck input{width:22px;min-height:22px;height:22px;flex:0 0 22px;margin-top:2px}
+.cf .hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.cf .btn{background:var(--ink);color:#fff;justify-content:center;font-size:17px}
+.cf .btn[disabled]{opacity:.6;cursor:default}
+#cfm{font-size:14px;min-height:20px;margin:0}
+#cfm.ok{color:var(--teal);font-weight:700}
+#cfm.ng{color:#9b2c1c;font-weight:700}
+footer{background:var(--ink);color:#b6c4c0;font-size:13px;padding:28px var(--gut) 112px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+/* season bar */
+.seas{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:flex;gap:6px;padding:6px;background:rgba(19,32,30,.88);backdrop-filter:blur(10px);border-radius:60px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.seas button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:74px;min-height:50px;padding:4px 8px;border:0;border-radius:48px;background:transparent;color:#d7e4e0;font:inherit;cursor:pointer;line-height:1.15;transition:background .3s,color .3s}
+.seas button b{font-family:var(--disp);font-weight:700;font-size:12px;letter-spacing:.14em}
+.seas button span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.seas button[aria-pressed=true]{background:var(--amber);color:var(--ink)}
+.seas button:hover{background:rgba(255,255,255,.14)}
+.seas button[aria-pressed=true]:hover{background:var(--amber)}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
+.hide-intro #fx,.hide-intro .seas{opacity:0;pointer-events:none}
+.seas,#fx{transition:opacity .8s}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body data-season="spring" class="intro hide-intro">
+
+<div id="gate" role="dialog" aria-label="入口">
+<div class="in">
+<div class="nm">株式会社スマイル</div>
+<div class="sub">創業64年 ／ 屋根の葺き替え 年間300棟</div>
+<div class="bt">
+<button class="btn btn-a" id="enterSound" type="button">ENTER with sound</button>
+<button class="skip" id="enterQuiet" type="button">Enter silently</button>
+</div>
+</div>
+</div>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header id="top">
+<a class="logo" href="#top">株式会社スマイル</a>
+<nav>
+<a href="#services">SERVICES</a>
+<a href="#works">WORKS</a>
+<a href="#strength">STRENGTH</a>
+<a href="#flow">FLOW</a>
+<a href="#company">COMPANY</a>
+</nav>
+<button class="snd" id="snd" type="button" aria-pressed="false" aria-label="音楽のオンオフ">
+<span class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b></span><span id="sndTx">SOUND OFF</span>
+</button>
+</header>
+
+<main>
+<section class="hero" style="padding:0">
+<div class="tx">
+<h1><span class="l">屋根も外壁も内装も、</span><span class="l">家まるごと任せられる。</span></h1>
+<p>創業64年、年間300棟の屋根葺き替え実績。雨漏り、ひび割れ、色あせ、内装の傷みまで、現地を見て正直にお伝えします。</p>
+<div class="cta">
+<a class="btn btn-a" href="#contact">無料で相談する</a>
+<a class="btn btn-o" href="#works">施工事例を見る</a>
+</div>
+</div>
+<div class="ph">
+<img src="img/building.jpg" alt="株式会社スマイルの建物の外観">
+<div class="tint"></div><div class="tint2"></div>
+</div>
+</section>
+
+<div class="mq" aria-hidden="true"><div>
+<span>屋根</span><span>外壁</span><span>水まわり</span><span>リフォーム</span><span>新築</span><span>解体</span><span>太陽光</span><span>エコキュート</span><span>蓄電池</span><span>屋根</span><span>外壁</span><span>水まわり</span><span>リフォーム</span><span>新築</span><span>解体</span><span>太陽光</span><span>エコキュート</span><span>蓄電池</span>
+</div></div>
+
+<section class="num">
+<div class="stat"><span class="n" data-count="64">64</span><div class="u"><b>年</b><span>創業からの歩み</span></div></div>
+<div class="stat"><span class="n" data-count="300">300</span><div class="u"><b>棟 / 年</b><span>屋根の葺き替え実績</span></div></div>
+<p>先代がクリーニング業を始めてから64年。暮らしを支える仕事を続けるなかで建築業にも進み、いまは年間300棟の屋根の葺き替えを手がけています。</p>
+</section>
+
+<section id="services">
+<div class="head"><span class="eyebrow">SERVICES</span><h2 class="h2">工事の種類</h2></div>
+<div class="grid">
+<article class="card"><div class="im"><img src="img/roof_after.jpg" alt="屋根工事のイメージ"></div><div class="bd"><h3>屋根工事</h3><p>年間300棟の葺き替え実績。重ね葺き、部分補修、雨漏り修理、板金工事も。</p></div></article>
+<article class="card"><div class="im"><img src="img/wall_after.jpg" alt="外壁工事のイメージ"></div><div class="bd"><h3>外壁工事</h3><p>塗装、サイディング張り替え、シーリング、防水、雨樋の工事。</p></div></article>
+<article class="card"><div class="im"><img src="img/bath_after.jpg" alt="水まわりリフォームのイメージ"></div><div class="bd"><h3>水まわり・総合リフォーム</h3><p>キッチン・浴室・トイレなどの水まわりから、内装まで各種リフォーム。</p></div></article>
+<article class="card"><div class="im"><img src="img/demolition.jpg" alt="解体工事のイメージ"></div><div class="bd"><h3>新築・解体工事</h3><p>ビル、マンション、一戸建ての新築工事と解体工事。重機のレンタルも。</p></div></article>
+<article class="card"><div class="im"><img src="img/solar.jpg" alt="太陽光発電のイメージ"></div><div class="bd"><h3>太陽光・給湯設備</h3><p>各メーカーの太陽光の販売と設置。エコキュート、蓄電池、ガス給湯器の設置・交換。</p></div></article>
+</div>
+</section>
+
+<section id="works" class="works">
+<div class="head"><span class="eyebrow">BEFORE / AFTER</span><h2 class="h2">施工事例</h2>
+<p class="note">真ん中の丸をなぞると、施工前と施工後を比べられます。ここの絵はイメージ図です。実際の施工写真に差し替えます。</p></div>
+<div class="cases">
+<div class="case"><div class="ba"><img class="af" src="img/roof_after.jpg" alt="屋根の施工後イメージ"><img class="bf" src="img/roof_before.jpg" alt="屋根の施工前イメージ"><span class="hd"></span><span class="tg t1">BEFORE</span><span class="tg t2">AFTER</span><input type="range" min="0" max="100" value="50" aria-label="施工前と施工後を比べる(屋根)"><i></i></div><h3>屋根の葺き替え</h3><p>[工事の内容・期間・お客様の声をここに入れます]</p></div>
+<div class="case"><div class="ba"><img class="af" src="img/wall_after.jpg" alt="外壁の施工後イメージ"><img class="bf" src="img/wall_before.jpg" alt="外壁の施工前イメージ"><span class="hd"></span><span class="tg t1">BEFORE</span><span class="tg t2">AFTER</span><input type="range" min="0" max="100" value="50" aria-label="施工前と施工後を比べる(外壁)"><i></i></div><h3>外壁の塗り替え</h3><p>[工事の内容・期間・お客様の声をここに入れます]</p></div>
+<div class="case"><div class="ba"><img class="af" src="img/bath_after.jpg" alt="浴室の施工後イメージ"><img class="bf" src="img/bath_before.jpg" alt="浴室の施工前イメージ"><span class="hd"></span><span class="tg t1">BEFORE</span><span class="tg t2">AFTER</span><input type="range" min="0" max="100" value="50" aria-label="施工前と施工後を比べる(浴室)"><i></i></div><h3>浴室・キッチンの改装</h3><p>[工事の内容・期間・お客様の声をここに入れます]</p></div>
+</div>
+</section>
+
+<section id="strength">
+<div class="head"><span class="eyebrow">WHY US</span><h2 class="h2">選ばれる理由</h2></div>
+<div class="st">
+<div><span class="no">01</span><h3>年間300棟の屋根葺き替え</h3><p>数をこなしてきた経験で、屋根の状態を見極め、最適な工事をご提案します。外壁や内装も同じ窓口で。</p></div>
+<div><span class="no">02</span><h3>写真つきで、傷みを正直に説明</h3><p>現地で撮った写真を見ながら、直す所と今は直さなくてよい所を分けてお伝えします。</p></div>
+<div><span class="no">03</span><h3>工事のあとも、保証つき</h3><p>屋根の葺き替えは10年保証、カバー工法は5年保証、塗装は2年保証です。</p></div>
+</div>
+</section>
+
+<section id="flow" class="flow">
+<div class="head"><span class="eyebrow">FLOW</span><h2 class="h2">ご依頼の流れ</h2></div>
+<div class="steps">
+<div><span class="no">1</span><h3>ご相談</h3><p>お問い合わせください。</p></div>
+<div><span class="no">2</span><h3>現地調査</h3><p>屋根や外壁を実際に確認します。</p></div>
+<div><span class="no">3</span><h3>お見積もり</h3><p>内容と金額を書面でご説明。</p></div>
+<div><span class="no">4</span><h3>施工</h3><p>近隣へのあいさつから行います。</p></div>
+<div><span class="no">5</span><h3>お引き渡し</h3><p>仕上がりを一緒に確認します。</p></div>
+</div>
+</section>
+
+<section id="group">
+<div class="head"><span class="eyebrow">BUSINESS</span><h2 class="h2">事業のご案内</h2></div>
+<div class="tiles">
+<div class="tile"><span class="no">01</span><h3>建築業</h3><p>解体・リフォーム総合・重機レンタル</p></div>
+<div class="tile"><span class="no">02</span><h3>不動産業</h3><p>不動産販売</p></div>
+<div class="tile"><span class="no">03</span><h3>クリーニング</h3><p>先代が始めた事業</p></div>
+<div class="tile"><span class="no">04</span><h3>ベトナム料理</h3><p>レストランとマーケット</p></div>
+</div>
+</section>
+
+<section id="message" class="msg">
+<div class="hd"><span class="eyebrow">MESSAGE</span><h2>家は、暮らしを<br>預かる場所です。</h2></div>
+<div class="bd">
+<p>株式会社スマイルは、先代がクリーニング業を始めたところから、64年の歩みを重ねてきました。人の暮らしに寄りそう仕事、という姿勢は、いまも変わっていません。</p>
+<p>その後、建築業にも進み、現在は年間300棟もの屋根の葺き替えをお任せいただいています。屋根、外壁、水まわり、内装。家のことなら、まとめてご相談ください。</p>
+<p>私たちが大切にしているのは、見えない所ほど正直にお伝えすることです。傷みは写真でお見せし、直す所と、今は直さなくてよい所を分けてご説明します。工事のあとも、保証でお支えします。</p>
+<p>社名のとおり、お客様に笑顔になっていただくこと。これからも、一棟一棟の仕事で形にしてまいります。</p>
+<div class="sg"><span>株式会社スマイル 代表取締役</span><b>東田 秀生</b></div>
+</div>
+</section>
+
+<section id="company">
+<div class="co">
+<div class="l"><div class="head" style="margin:0"><span class="eyebrow">COMPANY</span><h2 class="h2">会社案内</h2></div><img src="img/building.jpg" alt="株式会社スマイルの建物の外観"></div>
+<dl>
+<div><dt>創業</dt><dd>創業64年(先代がクリーニング業を創業)</dd></div>
+<div><dt>事業内容</dt><dd>建築業(屋根・外壁・水まわり・総合リフォーム、新築・解体、重機レンタル、太陽光・給湯設備の設置交換。屋根葺き替えは年間300棟)<br>不動産業(不動産販売)<br>クリーニング<br>ベトナム料理</dd></div>
+<div><dt>会社名</dt><dd>株式会社スマイル</dd></div>
+<div><dt>代表者</dt><dd>代表取締役 東田 秀生</dd></div>
+<div><dt>本社</dt><dd>〒679-0211 兵庫県加東市上滝野786-6</dd></div>
+<div><dt>大阪支店</dt><dd>〒532-0025 大阪市淀川区新北野3-7-14 グランビル203</dd></div>
+<div><dt>鶴橋営業所</dt><dd>〒544-0031 大阪市生野区鶴橋2-12-23 エスコート鶴橋101</dd></div>
+<div><dt>営業時間</dt><dd>9:00〜17:00(月曜定休)</dd></div>
+</dl>
+</div>
+</section>
+
+<section id="contact" class="ct">
+<div class="t"><span class="eyebrow" style="color:var(--ink)">CONTACT</span><h2>まずは、気になるところをご相談ください。</h2><p style="font-size:15px">フォームに書いていただければ、こちらからご連絡します。写真は、あとからお送りいただければ大丈夫です。</p>
+<div class="r"><span style="font-size:14px;font-weight:700">お急ぎの場合は(担当直通)</span><a class="tel" href="tel:09081931084">090-8193-1084</a></div></div>
+<form id="cf" class="cf" novalidate>
+<label>ご相談の内容<select name="topic"><option>屋根</option><option>外壁</option><option>水まわり・内装</option><option>新築・解体</option><option>太陽光・給湯設備</option><option>その他・まだ決まっていない</option></select></label>
+<label>お名前<span class="rq">必須</span><input name="name" autocomplete="name" maxlength="80" required></label>
+<label>お電話番号<span class="rq">必須</span><input name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="例 090-0000-0000" required></label>
+<label>ご連絡しやすい時間<select name="cb"><option>いつでも</option><option>午前(9時〜12時)</option><option>午後(12時〜17時)</option><option>夕方以降</option></select></label>
+<label>ご相談の内容(自由に)<textarea name="msg" rows="4" maxlength="1500" placeholder="例 雨漏りが気になる、築30年で外壁の色あせが目立つ など"></textarea></label>
+<label class="hp" aria-hidden="true">website<input name="website" tabindex="-1" autocomplete="off"></label>
+<label class="ck"><input type="checkbox" name="consent" required><span>ご連絡のために、お名前とお電話番号をお伝えすることに同意します。</span></label>
+<button class="btn" type="submit" id="cfb">相談する</button>
+<p id="cfm" role="status" aria-live="polite"></p>
+</form>
+</section>
+</main>
+
+<footer><span>株式会社スマイル</span><span>見本ページです。文章・写真・会社情報は差し替えます。</span></footer>
+
+<div class="seas" role="group" aria-label="季節の音楽を選ぶ">
+<button type="button" data-s="spring" aria-pressed="true"><b>SPRING</b><span>bloom</span></button>
+<button type="button" data-s="summer" aria-pressed="false"><b>SUMMER</b><span>breeze</span></button>
+<button type="button" data-s="autumn" aria-pressed="false"><b>AUTUMN</b><span>amber</span></button>
+<button type="button" data-s="winter" aria-pressed="false"><b>WINTER</b><span>frost</span></button>
+</div>
+
+<script>
+(function(){
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var body=document.body,season='spring',soundOn=false,A={};
+
+/* ---------- audio (generated in the browser, no files) ---------- */
+function initAudio(){
+  if(A.ctx)return true;
+  var C=window.AudioContext||window.webkitAudioContext; if(!C)return false;
+  try{
+    var c=A.ctx=new C();
+    A.master=c.createGain(); A.master.gain.value=0.0001;
+    var comp=c.createDynamicsCompressor(); A.master.connect(comp); comp.connect(c.destination);
+    A.fx=c.createGain(); A.fx.gain.value=.35;
+    var d=c.createDelay(1.5); d.delayTime.value=.43;
+    var fb=c.createGain(); fb.gain.value=.28;
+    var lp=c.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=2200;
+    var cv0=c.createConvolver(),ir=c.createBuffer(2,c.sampleRate*2.4,c.sampleRate);for(var k=0;k<2;k++){var dd=ir.getChannelData(k);for(var j=0;j<dd.length;j++)dd[j]=(Math.random()*2-1)*Math.pow(1-j/dd.length,2.6)}cv0.buffer=ir;var rg=c.createGain();rg.gain.value=.5;A.fx.connect(cv0);cv0.connect(rg);rg.connect(A.master);A.fx.connect(d); d.connect(lp); lp.connect(fb); fb.connect(d); lp.connect(A.master);
+    var n=c.sampleRate*2,b=c.createBuffer(1,n,c.sampleRate),ch=b.getChannelData(0);
+    for(var i=0;i<n;i++)ch[i]=Math.random()*2-1; A.noise=b;
+    return true;
+  }catch(e){A.ctx=null;return false}
+}
+function mkLayer(){var c=A.ctx,o=c.createGain();o.gain.value=0;o.connect(A.master);var s=c.createGain();s.gain.value=1;o.connect(s);s.connect(A.fx);return{out:o,nodes:[],timer:null,t:c.currentTime+.1}}
+function osc(L,type,f,vol){var c=A.ctx,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.value=vol;o.connect(g);g.connect(L.out);o.start();L.nodes.push(o);return{o:o,g:g}}
+function lfo(L,rate,depth,target){var c=A.ctx,o=c.createOscillator(),g=c.createGain();o.frequency.value=rate;g.gain.value=depth;o.connect(g);g.connect(target);o.start();L.nodes.push(o)}
+function noiseSrc(L,type,f,q,vol){var c=A.ctx,s=c.createBufferSource();s.buffer=A.noise;s.loop=true;var fl=c.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;var g=c.createGain();g.gain.value=vol;s.connect(fl);fl.connect(g);g.connect(L.out);s.start();L.nodes.push(s);return g}
+function pluck(L,f,t,dur,type,vol){var c=A.ctx,o=c.createOscillator(),g=c.createGain(),fl=c.createBiquadFilter();o.type=type;o.frequency.value=f;fl.type='lowpass';fl.frequency.value=f*5;g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(fl);fl.connect(g);g.connect(L.out);o.start(t);o.stop(t+dur+.1)}
+function bell(L,f,t,vol){var c=A.ctx;[1,2.76,5.4].forEach(function(m,i){var o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f*m;g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol/(i+1),t+.006);g.gain.exponentialRampToValueAtTime(0.0001,t+3.2/(i+1));o.connect(g);g.connect(L.out);o.start(t);o.stop(t+3.4)})}
+function walk(sc,state){var r=Math.random();state.i+=r<.4?1:r<.75?-1:r<.9?2:-2;state.i=Math.max(0,Math.min(sc.length-1,state.i));return sc[state.i]}
+function mf(n){return 440*Math.pow(2,(n-69)/12)}
+function env(g,t,v,d,a){g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(v,t+(a||.006));g.gain.exponentialRampToValueAtTime(0.0001,t+d)}
+function ep(L,n,t,d,v){var c=A.ctx,f=mf(n),o1=c.createOscillator(),o2=c.createOscillator(),g=c.createGain(),g2=c.createGain(),fl=c.createBiquadFilter();
+  o1.type='sine';o2.type='sine';o1.frequency.value=f;o2.frequency.value=f*2.004;g2.gain.value=.2;fl.type='lowpass';fl.frequency.value=2400;
+  o2.connect(g2);g2.connect(g);o1.connect(g);g.connect(fl);fl.connect(L.out);env(g,t,v,d);o1.start(t);o2.start(t);o1.stop(t+d+.1);o2.stop(t+d+.1)}
+function bass(L,n,t,d,v){var c=A.ctx,o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain(),fl=c.createBiquadFilter();o.type='sine';o2.type='triangle';o.frequency.value=mf(n);o2.frequency.value=mf(n);
+  var g2=c.createGain();g2.gain.value=.25;o2.connect(g2);g2.connect(g);o.connect(g);fl.type='lowpass';fl.frequency.value=420;g.connect(fl);fl.connect(L.out);env(g,t,v,d,.012);o.start(t);o2.start(t);o.stop(t+d+.1);o2.stop(t+d+.1)}
+function kick(L,t,v){var c=A.ctx,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(135,t);o.frequency.exponentialRampToValueAtTime(44,t+.13);env(g,t,v,.3,.003);o.connect(g);g.connect(L.out);o.start(t);o.stop(t+.35)}
+function nz(L,t,type,f,q,v,d){var c=A.ctx,s=c.createBufferSource();s.buffer=A.noise;var fl=c.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;var g=c.createGain();env(g,t,v,d,.002);s.connect(fl);fl.connect(g);g.connect(L.out);s.start(t,Math.random()*1.5);s.stop(t+d+.05)}
+function pad(L,notes,t,d,v){var c=A.ctx;notes.forEach(function(n){var o=c.createOscillator(),g=c.createGain(),fl=c.createBiquadFilter();o.type='triangle';o.frequency.value=mf(n-12);fl.type='lowpass';fl.frequency.value=700;
+  g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(v,t+d*.45);g.gain.linearRampToValueAtTime(0.0001,t+d);o.connect(fl);fl.connect(g);g.connect(L.out);o.start(t);o.stop(t+d+.1)})}
+function song(cfg){return function(L){var st=60/cfg.bpm/4;
+  return{step:st,fn:function(t,n){var s=n%16,ch=cfg.ch[Math.floor(n/16)%cfg.ch.length],tt=t+((s%2)?cfg.sw*st:0);
+    if(s===0){ch.v.forEach(function(m,i){ep(L,m,tt+i*.02,st*13,.085)});bass(L,ch.b,tt,st*6,.3);if(cfg.pad)pad(L,ch.v,tt,st*16,.03)}
+    if(cfg.comp.indexOf(s)>=0&&Math.random()<.85){ch.v.slice(1).forEach(function(m,i){ep(L,m,tt+i*.012,st*3,.055)})}
+    if(cfg.bs.indexOf(s)>=0)bass(L,ch.b+(Math.random()<.3?12:0),tt,st*2.4,.2);
+    if(cfg.k.indexOf(s)>=0)kick(L,tt,.5);
+    if(cfg.r.indexOf(s)>=0)nz(L,tt,'bandpass',1900,1.1,.07,.1);
+    if(cfg.h.indexOf(s)>=0)nz(L,tt,'highpass',7500,.7,cfg.hv*(.6+Math.random()*.6),.05);
+    if(s%2===0&&Math.random()<cfg.mel){var m=ch.v[Math.floor(Math.random()*4)]+12;ep(L,m,tt,st*5,.06)}}}}}
+var SEAS={
+ spring:song({bpm:84,sw:.22,pad:1,k:[0,10],r:[4,12],h:[0,2,4,6,8,10,12,14],hv:.06,comp:[6,14],bs:[8],mel:.22,ch:[{b:36,v:[52,55,59,62]},{b:33,v:[55,59,60,64]},{b:38,v:[53,57,60,64]},{b:43,v:[53,59,62,64]}]}),
+ summer:song({bpm:106,sw:.08,pad:0,k:[0,4,8,12],r:[],h:[2,6,10,14],hv:.08,comp:[6,10,14],bs:[6,14],mel:.18,ch:[{b:41,v:[57,60,64,67]},{b:40,v:[55,59,62,66]},{b:38,v:[53,57,60,64]},{b:43,v:[53,59,62,64]}]}),
+ autumn:song({bpm:76,sw:.28,pad:1,k:[0,7,10],r:[4,12],h:[0,2,4,6,8,10,12,14],hv:.05,comp:[7,15],bs:[10],mel:.25,ch:[{b:33,v:[55,59,60,64]},{b:38,v:[53,57,60,64]},{b:43,v:[53,59,62,65]},{b:36,v:[55,59,62,64]}]}),
+ winter:song({bpm:66,sw:0,pad:1,k:[],r:[],h:[4,12],hv:.04,comp:[8],bs:[],mel:.3,ch:[{b:38,v:[54,57,61,64]},{b:35,v:[57,62,66,69]},{b:43,v:[59,62,66,69]},{b:33,v:[59,64,66,69]}]})
+};
+function stopLayer(L){if(!L)return;var c=A.ctx;L.out.gain.cancelScheduledValues(c.currentTime);L.out.gain.setTargetAtTime(0,c.currentTime,.35);clearInterval(L.timer);setTimeout(function(){L.nodes.forEach(function(n){try{n.stop()}catch(e){}});try{L.out.disconnect()}catch(e){}},2200)}
+function startSeason(name){
+  if(!A.ctx)return;var c=A.ctx;stopLayer(A.layer);
+  var L=mkLayer(),def=SEAS[name](L);A.layer=L;
+  L.out.gain.setTargetAtTime(1,c.currentTime,.6);
+  L.n=0;L.timer=setInterval(function(){while(L.t<c.currentTime+1.2){def.fn(L.t,L.n++);L.t+=def.step}},250);
+}
+function setSound(on){
+  soundOn=on;var b=document.getElementById('snd');b.setAttribute('aria-pressed',on?'true':'false');document.getElementById('sndTx').textContent=on?'SOUND ON':'SOUND OFF';
+  if(on){if(!initAudio()){soundOn=false;b.setAttribute('aria-pressed','false');document.getElementById('sndTx').textContent='SOUND OFF';return}
+    var c=A.ctx;if(c.state==='suspended')c.resume();
+    if(!A.layer)startSeason(season);
+    A.master.gain.cancelScheduledValues(c.currentTime);A.master.gain.setTargetAtTime(.55,c.currentTime,.25)}
+  else if(A.ctx){A.master.gain.cancelScheduledValues(A.ctx.currentTime);A.master.gain.setTargetAtTime(0.0001,A.ctx.currentTime,.2)}
+}
+document.addEventListener('visibilitychange',function(){if(!A.ctx)return;if(document.hidden)A.ctx.suspend();else if(soundOn)A.ctx.resume()});
+
+/* ---------- seasons (buttons) ---------- */
+var btns=document.querySelectorAll('.seas button');
+function setSeason(s){
+  season=s;body.setAttribute('data-season',s);
+  btns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-s')===s?'true':'false')});
+  resetParts();
+  if(soundOn&&A.ctx)startSeason(s);
+}
+btns.forEach(function(b){b.addEventListener('click',function(){setSeason(b.getAttribute('data-s'))})});
+document.getElementById('snd').addEventListener('click',function(){setSound(!soundOn)});
+
+/* ---------- gate ---------- */
+function enter(withSound){
+  var g=document.getElementById('gate');g.classList.add('open');
+  body.classList.remove('hide-intro');
+  setTimeout(function(){body.classList.remove('intro')},RM?0:700);
+  setTimeout(function(){g.style.display='none'},RM?0:1300);
+  if(withSound)setSound(true);
+}
+document.getElementById('enterSound').addEventListener('click',function(){enter(true)});
+document.getElementById('enterQuiet').addEventListener('click',function(){enter(false)});
+
+/* ---------- falling things ---------- */
+var cv=document.getElementById('fx'),cx=cv.getContext('2d'),PW=0,PH=0,parts=[],DPR=Math.min(window.devicePixelRatio||1,2);
+var SE={spring:{c:['#f7b6c8','#f2a1b9','#fde3ea'],n:34,k:'petal'},summer:{c:['#fff2a8','#ffe070','#ffffff'],n:36,k:'mote'},autumn:{c:['#d9622b','#e3a623','#b5482a','#c77f1f'],n:28,k:'leaf'},winter:{c:['#ffffff','#e8f1ff'],n:64,k:'snow'}};
+function size(){PW=innerWidth;PH=innerHeight;cv.width=PW*DPR;cv.height=PH*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}
+function spawn(p,init){var s=SE[season];p.c=s.c[Math.floor(Math.random()*s.c.length)];p.x=Math.random()*PW;p.r=Math.random()*Math.PI*2;p.vr=(Math.random()-.5)*(s.k==='snow'?.4:2.2);p.ph=Math.random()*6.28;
+  if(s.k==='mote'){p.y=init?Math.random()*PH:PH+20;p.vy=-(14+Math.random()*26);p.vx=(Math.random()-.5)*10;p.sz=2+Math.random()*3.4}
+  else{p.y=init?Math.random()*PH:-24;p.vy=(s.k==='snow'?22:34)+Math.random()*(s.k==='snow'?36:46);p.vx=(Math.random()-.4)*(s.k==='snow'?10:30);p.sz=s.k==='snow'?1.6+Math.random()*3.2:6+Math.random()*7}}
+function resetParts(){parts=[];if(RM)return;var n=SE[season].n;if(PW<600)n=Math.round(n*.6);for(var i=0;i<n;i++){var p={};spawn(p,true);parts.push(p)}}
+function draw(p){var k=SE[season].k;cx.save();cx.translate(p.x,p.y);cx.fillStyle=p.c;
+  if(k==='petal'){cx.rotate(p.r);cx.globalAlpha=.9;cx.beginPath();cx.ellipse(0,0,p.sz*.55,p.sz,0,0,6.283);cx.fill();cx.globalAlpha=.5;cx.fillStyle='#fff';cx.beginPath();cx.ellipse(-p.sz*.12,-p.sz*.2,p.sz*.14,p.sz*.4,0,0,6.283);cx.fill()}
+  else if(k==='leaf'){cx.rotate(p.r);cx.globalAlpha=.92;cx.beginPath();cx.moveTo(0,-p.sz);cx.quadraticCurveTo(p.sz*.9,-p.sz*.1,0,p.sz);cx.quadraticCurveTo(-p.sz*.9,-p.sz*.1,0,-p.sz);cx.fill();cx.strokeStyle='rgba(60,25,10,.35)';cx.lineWidth=1;cx.beginPath();cx.moveTo(0,-p.sz);cx.lineTo(0,p.sz);cx.stroke()}
+  else if(k==='snow'){cx.globalAlpha=.9;cx.beginPath();cx.arc(0,0,p.sz,0,6.283);cx.fill()}
+  else{var a=.55+.4*Math.sin(p.ph);var g=cx.createRadialGradient(0,0,0,0,0,p.sz*3.2);g.addColorStop(0,p.c);g.addColorStop(1,'rgba(255,240,160,0)');cx.globalAlpha=a;cx.fillStyle=g;cx.beginPath();cx.arc(0,0,p.sz*3.2,0,6.283);cx.fill()}
+  cx.restore()}
+var last=0;
+function loop(t){requestAnimationFrame(loop);if(RM||document.hidden)return;var dt=Math.min((t-last)/1000||0,.05);last=t;cx.clearRect(0,0,PW,PH);
+  for(var i=0;i<parts.length;i++){var p=parts[i];p.ph+=dt*2;p.r+=p.vr*dt;p.y+=p.vy*dt;p.x+=(p.vx+Math.sin(p.ph)*18)*dt;
+    if(p.y>PH+30||p.y<-40||p.x<-40||p.x>PW+40){spawn(p,false)}draw(p)}}
+size();addEventListener('resize',function(){size();resetParts()});resetParts();requestAnimationFrame(loop);
+
+/* ---------- before / after sliders ---------- */
+document.querySelectorAll('.ba').forEach(function(box){var r=box.querySelector('input');
+  r.addEventListener('input',function(){box.style.setProperty('--p',r.value)})});
+
+/* ---------- count up ---------- */
+if('IntersectionObserver' in window&&!RM){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var el=e.target,to=+el.getAttribute('data-count'),t0=performance.now();
+    (function f(t){var k=Math.min((t-t0)/1600,1),v=Math.round(to*(1-Math.pow(1-k,3)));el.textContent=v;if(k<1)requestAnimationFrame(f)})(t0)})},{threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(function(el){io.observe(el)});
+}
+})();
+
+/* ---------- contact form ---------- */
+(function(){var f=document.getElementById('cf');if(!f)return;
+var URL_='https://cgfrfegjbrafgscqlxmk.supabase.co/rest/v1/smile_consults',KEY='sb_publishable_WIWgEkArET_vVd2UvqU48A_FycoJO9a';
+var m=document.getElementById('cfm'),b=document.getElementById('cfb');
+function say(t,c){m.textContent=t;m.className=c||''}
+f.addEventListener('submit',function(e){e.preventDefault();
+  var d=f.elements;if(d.website.value)return;
+  var nm=d.name.value.trim(),tl=d.tel.value.trim();
+  if(!nm){say('お名前を入力してください。','ng');d.name.focus();return}
+  if(tl.replace(/[^0-9]/g,'').length<9){say('お電話番号を、市外局番からご入力ください。','ng');d.tel.focus();return}
+  if(!d.consent.checked){say('同意にチェックを入れてください。','ng');return}
+  b.disabled=true;say('送信しています…');
+  fetch(URL_,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY,Prefer:'return=minimal'},
+   body:JSON.stringify({name:nm,tel:tl,topic:d.topic.value,callback_time:d.cb.value,message:d.msg.value.trim()||null,consent:true})})
+  .then(function(r){if(!r.ok)throw 0;say('送信しました。こちらからご連絡しますので、しばらくお待ちください。','ok');f.reset()})
+  .catch(function(){say('送信できませんでした。お手数ですが、上のお電話でご連絡ください。','ng')})
+  .then(function(){b.disabled=false});
+});})();
+</script>
+</body>
+</html>
